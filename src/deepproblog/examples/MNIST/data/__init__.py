@@ -12,21 +12,30 @@ from torch.utils.data import Dataset as TorchDataset
 from deepproblog.dataset import Dataset
 from deepproblog.query import Query
 
-_DATA_ROOT = Path(__file__).parent
+# _DATA_ROOT = Path(__file__).parent
+_DATA_ROOT = Path(__file__).resolve().parents[1] / "models" / "data"
 
 transform = transforms.Compose(
     [transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))]
 )
 
+# datasets = {
+#     "train": torchvision.datasets.MNIST(
+#         root=str(_DATA_ROOT), train=True, download=True, transform=transform
+#     ),
+#     "test": torchvision.datasets.MNIST(
+#         root=str(_DATA_ROOT), train=False, download=True, transform=transform
+#     ),
+# }
+
 datasets = {
     "train": torchvision.datasets.MNIST(
-        root=str(_DATA_ROOT), train=True, download=True, transform=transform
+        root=str(_DATA_ROOT), train=True, download=False, transform=transform
     ),
     "test": torchvision.datasets.MNIST(
-        root=str(_DATA_ROOT), train=False, download=True, transform=transform
+        root=str(_DATA_ROOT), train=False, download=False, transform=transform
     ),
 }
-
 
 def digits_to_number(digits: Iterable[int]) -> int:
     number = 0

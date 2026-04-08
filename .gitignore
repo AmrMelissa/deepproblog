@@ -261,3 +261,7 @@ src/deepproblog/examples/Successor/data/MNIST/
 /build/
 /dist/
 *.whl
+
+.DS_Store
+.github/workflows/
+.github/workflows/
